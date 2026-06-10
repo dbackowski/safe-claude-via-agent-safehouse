@@ -540,7 +540,6 @@
 
 (allow file-read*
     (subpath "/Applications/Google Chrome.app")                       ;; Chrome binary + frameworks; needed by webdrivers detection and Chrome's own loader.
-    (home-subpath "/.webdrivers")                                     ;; Cached chromedriver binary managed by the legacy webdrivers gem.
     (home-subpath "/Library/Preferences")                             ;; Chrome reads many per-user prefs plists (Accessibility, CoreGraphics, Dock, Keystone, etc.). Broad grant to avoid whack-a-mole.
     (home-subpath "/Library/Application Support/Google")              ;; Google subtree under Application Support (RLZ, Keystone, Updater state).
     (home-subpath "/Library/Google")                                  ;; Per-user Google software-update state (Keystone Actives).
@@ -565,6 +564,7 @@
 (allow file-read* file-write*
     (home-subpath "/Library/Application Support/Google/Chrome")       ;; Chrome user profile dir; Crashpad + state writes happen here on every launch.
     (home-subpath "/.cache/selenium")                                 ;; selenium-manager (Selenium 4.11+) downloads chromedriver and writes locking/metadata here on every session.
+    (home-subpath "/.webdrivers")                                     ;; Legacy webdrivers gem cache: re-downloads chromedriver + rewrites the .version file when Chrome's build changes (e.g. 148->149), so it needs write, not just read.
 )
 
 (allow file-link
