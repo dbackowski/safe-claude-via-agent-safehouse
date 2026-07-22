@@ -73,6 +73,7 @@ The profile is `deny default` — everything is blocked unless explicitly grante
 - **Network** — outbound network is fully open. (A stricter denylist variant is sketched in `agent.sb` comments if you want to tighten it.)
 - **Git & SCM** — `~/.gitconfig`, XDG git config, `gh`/`glab` CLI state and tokens.
 - **Keychain** — required by Claude Code / Codex / cursor-agent to store API credentials.
+- **AWS** — `~/.aws` (read/write), for Claude Code via Amazon Bedrock (`CLAUDE_CODE_USE_BEDROCK=1` + `AWS_PROFILE`). Covers the profile config and the SSO/CLI token caches; write access lets `aws sso login` refresh the token. Run `aws sso login` in a normal terminal first if your token has expired.
 - **Headless Chrome** — Chrome.app, `~/.webdrivers/`, Chrome's user-profile directory, plus the Mach IPC and IOKit grants Selenium needs.
 - **Launch Services** — enough to let `open <file>` resolve a handler.
 - **`/tmp` and per-process temp dirs** — read/write.

@@ -497,6 +497,19 @@
 ;; after launch are NOT visible to the running sandbox.
 
 ;; ---------------------------------------------------------------------------
+;; Integration: AWS (Bedrock via SSO)
+;; Claude Code with CLAUDE_CODE_USE_BEDROCK=1 + AWS_PROFILE resolves creds from
+;; ~/.aws: `config` (profile + SSO settings) and the SSO/CLI token caches under
+;; ~/.aws/sso/cache and ~/.aws/cli/cache. `awsAuthRefresh` (`aws sso login`)
+;; rewrites the SSO token cache, so read+write is required (not just read).
+;; Source: 55-integrations-optional/aws.sb
+;; ---------------------------------------------------------------------------
+
+(allow file-read* file-write*
+    (home-subpath "/.aws")
+)
+
+;; ---------------------------------------------------------------------------
 ;; Integration: Keychain
 ;; Required by claude-code / codex / cursor-agent for credential storage.
 ;; Source: 55-integrations-optional/keychain.sb
